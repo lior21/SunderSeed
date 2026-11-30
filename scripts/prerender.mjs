@@ -27,7 +27,7 @@ function inlineSvgFavicon(html) {
 
 function getInlineScriptHashes(html) {
   const hashes = [];
-  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
+  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
   for (const match of html.matchAll(scriptRe)) {
     const attrs = match[1] || '';
     const body = match[2] || '';
