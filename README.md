@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/branding/lockup-dark.svg">
-    <img src="docs/branding/lockup-light.svg" alt="SunderSeed" width="340">
+    <img src="docs/branding/lockup-light.svg" alt="SunderSeed" width="280">
   </picture>
 </p>
 
@@ -14,16 +14,31 @@
   <img src="docs/branding/badge-telemetry.svg" alt="zero telemetry" height="24">
 </p>
 
+<p align="center">
+  <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=sunderseed.pages.dev">
+    <img src="https://img.shields.io/mozilla-observatory/grade-score/sunderseed.pages.dev?publish" alt="Mozilla HTTP Observatory Grade">
+  </a>
+  <a href="https://github.com/lior21/SunderSeed/actions/workflows/codeql.yml">
+    <img src="https://github.com/lior21/SunderSeed/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
+  </a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/lior21/SunderSeed">
+    <img src="https://api.scorecard.dev/projects/github.com/lior21/SunderSeed/badge" alt="OpenSSF Scorecard">
+  </a>
+  <a href="https://github.com/lior21/SunderSeed/commits/main">
+    <img src="https://img.shields.io/github/last-commit/lior21/SunderSeed" alt="GitHub last commit">
+  </a>
+</p>
+
 SunderSeed is a browser-based, offline-capable cryptographic tool designed to split a standard **12-word BIP-39 mnemonic seed phrase** into multiple **20-word SLIP-39 shares** using Shamir's Secret Sharing scheme, and to recover the original seed phrase when a required threshold of shares is provided.
 
 ---
 
 ## 🌟 Key Features
 
-- **🔐 BIP-39 ➔ SLIP-39 Share Generation**: Split 12-word recovery seeds into custom $N$-of-$M$ SLIP-39 shares.
+- **🔐 BIP-39 ➔ SLIP-39 Share Generation**: Split 12-word recovery seeds into custom *N*-of-*M* SLIP-39 shares.
 - **🛡️ Simple & Advanced Multi-Group Schemes**:
   - **Simple Mode**: Single threshold group (e.g. any 2-of-3 shares).
-  - **Advanced Multi-Group Mode**: Complex multi-group threshold structures (e.g. require shares from $K$-of-$L$ distinct groups).
+  - **Advanced Multi-Group Mode**: Complex multi-group threshold structures (e.g. require shares from *K*-of-*L* distinct groups).
 - **🔄 SLIP-39 ➔ BIP-39 Recovery**: Reconstruct original master seeds with real-time metadata analysis (Group ID, Share Indices, Threshold progress).
 - **🪄 Auto-Fix Single-Word Typos**: Automatically detects and offers interactive single-word error correction for damaged or mistyped shares using SLIP-39's 1024-word list & Reed-Solomon checksum distance.
 - **🖨️ Printable A4 Share Cards**: Built-in, clean print templates for physical paper backups with grid alignment, metadata tags, versioning, and timestamps.
