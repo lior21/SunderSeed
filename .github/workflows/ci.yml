@@ -34,5 +34,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      # Unit + property-based (fuzzing) tests. Fails the PR on a counterexample.
+      - name: Test (unit + property-based fuzzing)
+        run: npm test
+
       - name: Build (type-check + bundle)
         run: npm run build
