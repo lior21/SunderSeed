@@ -24,6 +24,9 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/lior21/SunderSeed">
     <img src="https://api.scorecard.dev/projects/github.com/lior21/SunderSeed/badge" alt="OpenSSF Scorecard">
   </a>
+  <a href="https://www.bestpractices.dev/projects/17199">
+    <img src="https://www.bestpractices.dev/projects/17199/badge" alt="OpenSSF Best Practices">
+  </a>
   <a href="https://github.com/lior21/SunderSeed/commits/main">
     <img src="https://img.shields.io/github/last-commit/lior21/SunderSeed" alt="GitHub last commit">
   </a>
