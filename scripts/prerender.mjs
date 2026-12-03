@@ -27,7 +27,9 @@ function inlineSvgFavicon(html) {
 
 function getInlineScriptHashes(html) {
   const hashes = [];
-  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  // Browsers accept parser-error end tags such as `</script >` or
+  // `</script foo="bar">`, so the closing tag must tolerate trailing junk.
+  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi;
   for (const match of html.matchAll(scriptRe)) {
     const attrs = match[1] || '';
     const body = match[2] || '';
