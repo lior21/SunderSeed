@@ -13,7 +13,12 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    # Same definition that runs on PRs, so a red test blocks the deploy.
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write      # github-tag-action pushes the version tag
