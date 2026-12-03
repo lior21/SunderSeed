@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     branches: ['main']
+  # Reused by deploy.yml so a red test blocks the Cloudflare deploy.
+  workflow_call:
 
 # Read-only by default (see the OpenSSF Scorecard Token-Permissions check).
 permissions:
