@@ -1,0 +1,207 @@
+{
+  "name": "SunderSeed",
+  "description": "A browser-based, offline-capable cryptographic tool that splits 12-word BIP-39 mnemonic seed phrases into 20-word SLIP-0039 shares using Shamir's Secret Sharing and recovers them when a required threshold is met.",
+  "license": "PolyForm-Strict-1.0.0",
+  "implementation_languages": "TypeScript, JavaScript, HTML, CSS",
+
+  "description_good_status": "Met",
+  "description_good_justification": "The project README (https://github.com/lior21/SunderSeed#readme) succinctly explains that SunderSeed is an offline-capable tool that splits a 12-word BIP-39 seed phrase into 20-word SLIP-0039 shares and recovers it when the required threshold is met.",
+
+  "interact_status": "Met",
+  "interact_justification": "The repository provides obtaining and build instructions, GitHub Issues for bug reports and feature requests (https://github.com/lior21/SunderSeed/issues), and pull requests for contributions.",
+
+  "contribution_status": "Met",
+  "contribution_justification": "The project is public on GitHub and uses issues and pull requests for contributions. https://github.com/lior21/SunderSeed",
+
+  "contribution_requirements_status": "Unmet",
+  "contribution_requirements_justification": "No CONTRIBUTING file currently documents contribution requirements or coding standards, so the requirements for acceptable contributions are not yet documented.",
+
+  "floss_license_status": "Unmet",
+  "floss_license_justification": "Currently licensed under PolyForm Strict License 1.0.0, which restricts commercial use and is a source-available license rather than a FLOSS license.",
+
+  "floss_license_osi_status": "Unmet",
+  "floss_license_osi_justification": "PolyForm Strict License 1.0.0 is not an Open Source Initiative (OSI) approved license.",
+
+  "license_location_status": "Met",
+  "license_location_justification": "The full license text is in the standard LICENSE file at the repository root. https://github.com/lior21/SunderSeed/blob/main/LICENSE",
+
+  "documentation_basics_status": "Met",
+  "documentation_basics_justification": "The README documents installation, local development, building the standalone single-file HTML bundle, and air-gapped security practices. https://github.com/lior21/SunderSeed#readme",
+
+  "documentation_interface_status": "Met",
+  "documentation_interface_justification": "The README documents inputs and outputs: 12-word BIP-39 mnemonics, 20-word SLIP-0039 shares (single-group and multi-group thresholds), printable A4 share cards, and the standalone dist/index.html output.",
+
+  "sites_https_status": "Met",
+  "sites_https_justification": "The website (https://sunderseed.pages.dev) and repository (https://github.com/lior21/SunderSeed) both use HTTPS/TLS.",
+
+  "discussion_status": "Met",
+  "discussion_justification": "Public, searchable, URL-addressable discussions are available via GitHub Issues (https://github.com/lior21/SunderSeed/issues) without proprietary client-side software.",
+
+  "english_status": "Met",
+  "english_justification": "All documentation, UI text, and source comments are in English; bug reports and contributions are accepted in English.",
+
+  "maintained_status": "Met",
+  "maintained_justification": "The repository is actively maintained with regular commits (https://github.com/lior21/SunderSeed/commits/main), automated CodeQL analysis, and OpenSSF Scorecard monitoring.",
+
+  "repo_public_status": "Met",
+  "repo_public_justification": "Public repository on GitHub: https://github.com/lior21/SunderSeed",
+
+  "repo_track_status": "Met",
+  "repo_track_justification": "Git tracks changes, authors, and timestamps; the history is public on GitHub.",
+
+  "repo_interim_status": "Met",
+  "repo_interim_justification": "Development happens in short-lived branches and pull requests merged into main, so interim versions are publicly reviewable; the repository does not contain only final releases.",
+
+  "repo_distributed_status": "Met",
+  "repo_distributed_justification": "Git is a distributed version control system; the repository is hosted on GitHub.",
+
+  "version_unique_status": "Met",
+  "version_unique_justification": "Releases are identified by unique semantic version tags from v0.0.1 through v0.7.29. https://github.com/lior21/SunderSeed/tags",
+
+  "version_semver_status": "Met",
+  "version_semver_justification": "Version tags follow SemVer (vMAJOR.MINOR.PATCH), for example v0.7.29. https://github.com/lior21/SunderSeed/tags",
+
+  "version_tags_status": "Met",
+  "version_tags_justification": "Each release is identified by a git tag (v0.0.1 through v0.7.29). https://github.com/lior21/SunderSeed/tags",
+
+  "release_notes_status": "Unmet",
+  "release_notes_justification": "No CHANGELOG/NEWS file and no GitHub Releases are currently published; version tags exist but do not include human-readable release notes.",
+
+  "release_notes_vulns_status": "N/A",
+  "release_notes_vulns_justification": "No release notes exist and there are no publicly known vulnerabilities fixed in a release, so this criterion is not applicable.",
+
+  "report_process_status": "Met",
+  "report_process_justification": "SECURITY.md documents the private vulnerability reporting process, and GitHub Issues are available for bug reports. https://github.com/lior21/SunderSeed/blob/main/SECURITY.md",
+
+  "report_tracker_status": "Met",
+  "report_tracker_justification": "GitHub Issues is used for tracking individual issues: https://github.com/lior21/SunderSeed/issues",
+
+  "report_responses_status": "Met",
+  "report_responses_justification": "No bug reports were submitted in the last 2-12 months, so there are no outstanding reports requiring acknowledgement.",
+
+  "enhancement_responses_status": "Met",
+  "enhancement_responses_justification": "No enhancement requests were submitted in the last 2-12 months; the maintainer actively ships enhancements.",
+
+  "report_archive_status": "Met",
+  "report_archive_justification": "GitHub Issues and pull requests provide a public, searchable, URL-addressable archive: https://github.com/lior21/SunderSeed/issues",
+
+  "vulnerability_report_process_status": "Met",
+  "vulnerability_report_process_justification": "SECURITY.md publishes the vulnerability reporting process and scope. https://github.com/lior21/SunderSeed/blob/main/SECURITY.md",
+
+  "vulnerability_report_private_status": "Met",
+  "vulnerability_report_private_justification": "Private reports are supported via GitHub private vulnerability reporting: https://github.com/lior21/SunderSeed/security/advisories/new",
+
+  "vulnerability_report_response_status": "N/A",
+  "vulnerability_report_response_justification": "No vulnerability reports were received in the last 6 months, so this criterion is not applicable. SECURITY.md commits to acknowledgement within 7 days when reports occur.",
+
+  "build_status": "Met",
+  "build_justification": "The project builds from source with npm run build (TypeScript + Vite + prerender), producing dist/index.html. https://github.com/lior21/SunderSeed/blob/main/package.json",
+
+  "build_common_tools_status": "Met",
+  "build_common_tools_justification": "The build uses npm and Vite, which are common Node.js build tools. https://github.com/lior21/SunderSeed/blob/main/package.json",
+
+  "build_floss_tools_status": "Met",
+  "build_floss_tools_justification": "The build uses FLOSS tools only: Node.js, npm, TypeScript, Vite, and Tailwind CSS.",
+
+  "test_status": "Met",
+  "test_justification": "An automated Vitest suite covers the SLIP-39 service and React components, including property-based/fuzz tests with fast-check; it runs via npm test in CI. https://github.com/lior21/SunderSeed/tree/main/src",
+
+  "test_invocation_status": "Met",
+  "test_invocation_justification": "The suite runs with the standard npm test command (vitest run); coverage is available via npm run test:coverage. https://github.com/lior21/SunderSeed/blob/main/package.json",
+
+  "test_most_status": "Met",
+  "test_most_justification": "Unit and property-based tests cover the crypto service (split, recover, metadata, pruning) and the Generator, Recoverer, and MnemonicInput UI flows; npm run test:coverage reports statement and branch coverage.",
+
+  "test_continuous_integration_status": "Met",
+  "test_continuous_integration_justification": "GitHub Actions runs lint, tests, and build on every pull request and reuses the same workflow before deployment. https://github.com/lior21/SunderSeed/tree/main/.github/workflows",
+
+  "test_policy_status": "Met",
+  "test_policy_justification": "CI fails pull requests when lint, tests, or build fail, so new functionality must keep the automated suite green before merging. https://github.com/lior21/SunderSeed/blob/main/.github/workflows/ci.yml",
+
+  "tests_are_added_status": "Met",
+  "tests_are_added_justification": "Tests exist for the current functionality (App, Generator, Recoverer, MnemonicInput, slip39Service) and are a required CI gate; test files live next to the code they cover.",
+
+  "tests_documented_added_status": "Unmet",
+  "tests_documented_added_justification": "The policy is informal and enforced by CI; there is no CONTRIBUTING file that documents it for change proposals.",
+
+  "warnings_status": "Met",
+  "warnings_justification": "The build enables TypeScript strict mode (tsc -b) and oxlint (npm run lint) with the react, typescript, and oxc plugins; react/rules-of-hooks is configured as an error. https://github.com/lior21/SunderSeed/blob/main/.oxlintrc.json",
+
+  "warnings_fixed_status": "Met",
+  "warnings_fixed_justification": "Lint and type errors fail CI, and the current branch passes npm run lint and tsc -b. https://github.com/lior21/SunderSeed/blob/main/.github/workflows/ci.yml",
+
+  "warnings_strict_status": "Met",
+  "warnings_strict_justification": "TypeScript strict mode and oxlint are enabled, with React hooks rules treated as errors; CI enforces them on every pull request.",
+
+  "know_secure_design_status": "Met",
+  "know_secure_design_justification": "The primary developer applies Saltzer-Schroeder principles: economy of mechanism, fail-safe defaults, complete mediation, least privilege, limited attack surface, and allowlist input validation; secret handling stays client-side and uses audited crypto libraries.",
+
+  "know_common_errors_status": "Met",
+  "know_common_errors_justification": "The primary developer is familiar with XSS, injection, sensitive-data exposure, weak randomness, and supply-chain risk, and mitigates them with React escaping, a strict CSP, runtime input validation, CSPRNG use, CodeQL, and dependency review.",
+
+  "crypto_published_status": "Met",
+  "crypto_published_justification": "Uses standard, publicly reviewed algorithms: BIP-39 via @scure/bip39 and SLIP-0039 via slip39, with SHA-256/HMAC/PBKDF2 as specified. No custom cryptography is implemented.",
+
+  "crypto_call_status": "Met",
+  "crypto_call_justification": "The application does not re-implement cryptography; it calls the audited @scure/bip39 and slip39 libraries. https://github.com/lior21/SunderSeed/blob/main/package.json",
+
+  "crypto_floss_status": "Met",
+  "crypto_floss_justification": "All cryptographic functionality is implemented with FLOSS libraries (@scure/bip39 and slip39).",
+
+  "crypto_keylength_status": "Met",
+  "crypto_keylength_justification": "BIP-39 uses 128-bit entropy for 12-word mnemonics and SLIP-39 uses 128-bit secrets with SHA-256, meeting NIST minimums; no weaker key lengths are offered.",
+
+  "crypto_working_status": "Met",
+  "crypto_working_justification": "No broken algorithms (MD4, MD5, single DES, RC4) are used; the app relies on SHA-256/HMAC/PBKDF2 as specified by BIP-39 and SLIP-0039.",
+
+  "crypto_weaknesses_status": "Met",
+  "crypto_weaknesses_justification": "The app does not use SHA-1 or CBC-mode SSH; it uses SHA-256-based primitives from the underlying BIP-39 and SLIP-0039 standards.",
+
+  "crypto_pfs_status": "N/A",
+  "crypto_pfs_justification": "The software does not implement a key-agreement protocol, so perfect forward secrecy does not apply.",
+
+  "crypto_password_storage_status": "N/A",
+  "crypto_password_storage_justification": "The software does not store passwords for authentication of external users; it is a client-side tool with no server-side accounts.",
+
+  "crypto_random_status": "Met",
+  "crypto_random_justification": "All secret material comes from the platform CSPRNG: @scure/bip39.generateMnemonic uses @noble/hashes randomBytes backed by Web Crypto crypto.getRandomValues, and slip39 share generation uses crypto.randomBytes (polyfilled to Web Crypto in the browser). Math.random is not used in src/.",
+
+  "delivery_mitm_status": "Met",
+  "delivery_mitm_justification": "Distribution is HTTPS-only via Cloudflare Pages and GitHub; there is no plaintext HTTP download path. [osps_br_03_02]",
+
+  "delivery_unsigned_status": "Met",
+  "delivery_unsigned_justification": "No checksums or hashes are published over HTTP; all distribution is HTTPS and there is no unsigned hash-based download flow.",
+
+  "vulnerabilities_fixed_60_days_status": "Met",
+  "vulnerabilities_fixed_60_days_justification": "There are no publicly known unpatched vulnerabilities of medium or higher severity in the project software; CodeQL and OpenSSF Scorecard are monitored. The only known advisory is an out-of-scope transitive elliptic advisory reachable only through unused Node crypto polyfills, documented in SECURITY.md.",
+
+  "vulnerabilities_critical_fixed_status": "Met",
+  "vulnerabilities_critical_fixed_justification": "No critical vulnerabilities have been reported; the project responds to security reports via SECURITY.md.",
+
+  "no_leaked_credentials_status": "Met",
+  "no_leaked_credentials_justification": "The repository contains no private keys, API tokens, or passwords; the app is fully client-side and stores no credentials.",
+
+  "static_analysis_status": "Met",
+  "static_analysis_justification": "CodeQL code scanning runs on pushes, pull requests, and a schedule (.github/workflows/codeql.yml); oxlint provides additional static analysis on every pull request. https://github.com/lior21/SunderSeed/tree/main/.github/workflows",
+
+  "static_analysis_common_vulnerabilities_status": "Met",
+  "static_analysis_common_vulnerabilities_justification": "CodeQL is configured for security analysis of the JavaScript/TypeScript code and looks for common vulnerability patterns, in addition to oxlint's correctness and React rules.",
+
+  "static_analysis_fixed_status": "Met",
+  "static_analysis_fixed_justification": "No medium or higher severity exploitable vulnerabilities from static analysis remain open; CodeQL results are reviewed through GitHub code scanning.",
+
+  "static_analysis_often_status": "Met",
+  "static_analysis_often_justification": "CodeQL runs on every push and pull request and on a schedule; oxlint runs on every pull request. https://github.com/lior21/SunderSeed/tree/main/.github/workflows",
+
+  "dynamic_analysis_status": "Met",
+  "dynamic_analysis_justification": "Property-based/fuzz testing with fast-check exercises share generation and recovery by varying inputs, and the Vitest suite runs in CI.",
+
+  "dynamic_analysis_unsafe_status": "N/A",
+  "dynamic_analysis_unsafe_justification": "The project is written in TypeScript/JavaScript, which are memory-safe languages; no memory-unsafe native code is used.",
+
+  "dynamic_analysis_enable_assertions_status": "Met",
+  "dynamic_analysis_enable_assertions_justification": "The project performs extensive runtime validation and assertions on user-supplied data, including seed phrases, SLIP-39 shares, thresholds, group configurations, and recovery parameters.",
+
+  "dynamic_analysis_fixed_status": "N/A",
+  "dynamic_analysis_fixed_justification": "No medium or higher severity vulnerabilities have been found by dynamic analysis; this criterion is not applicable in the absence of such findings."
+}
