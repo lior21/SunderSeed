@@ -25,7 +25,9 @@ SunderSeed is a 100% client-side, air-gapped BIP-39 ↔ SLIP-39 tool.
 - **Source of truth**, not a mirror. Paired `<criterion>_status` / `_justification`; statuses are `Met`, `Unmet`, `N/A`.
 - A change affecting a criterion → update status + justification in the same commit; cite real paths/commands/URLs.
 - Never hardcode versions, tags, SHAs, dates, counts, or coverage. Describe the mechanism and link to a live view.
-- After editing, tell the user to open <https://www.bestpractices.dev/en/projects/17199/passing/edit?reanalyze=1> (keep `reanalyze=1`), paste the answers from the file, and save. The file edit alone does not update the public assessment.
+- Every passing criterion must be answered: `Met`, `Unmet`, or `N/A` (only where N/A is allowed). Do not use `?`/unknown — it means "not assessed", not `Unmet`, and `npm run bestpractices` rejects it.
+- After editing, run `npm run bestpractices` from a clean, up-to-date `main` checkout, open the printed review URL(s), review the orange overrides, and Save. The command diffs the file against <https://www.bestpractices.dev/projects/17199.json>; `reanalyze=1` does not overwrite existing values, so it is not used.
+- The URL mechanism cannot reset a status to `?`; clear that field manually if it is ever needed.
 - The remaining `Unmet` criteria are the license criteria and `release_notes`; revisit them if the license or release-notes process changes.
 
 ## Rules
