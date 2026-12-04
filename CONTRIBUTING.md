@@ -78,7 +78,8 @@ Update documentation in the same pull request when behavior, formats, commands,
 URLs, or security guidance change. Relevant files include:
 
 - `README.md` — features, formats, commands, Node version, stack, and badges.
-- `.bestpractices.json` — the OpenSSF Best Practices self-assessment.
+- `.bestpractices.json` — the OpenSSF Best Practices self-assessment. After
+  editing it, run `npm run bestpractices` and save the printed review URLs.
 - `SECURITY.md` — scope, supported versions, reporting, and advisories.
 - `index.html`, `public/site.webmanifest`, `public/sitemap.xml`,
   `public/robots.txt`, and `public/_redirects` — name, description, URL, and

@@ -98,6 +98,18 @@ npm test
 npm run test:coverage
 ```
 
+### OpenSSF Best Practices Sync
+
+[`.bestpractices.json`](.bestpractices.json) is the source of truth for the public [OpenSSF Best Practices](https://www.bestpractices.dev/projects/17199) entry. After editing it, generate review URLs:
+
+```bash
+npm run bestpractices
+```
+
+The command diffs the file against the live entry, groups the drifted criteria, and prints one or more edit URLs (split to stay under the server's request-line limit). Open each URL, review the orange overrides, and click **Save**.
+
+Run it from a clean, up-to-date `main` checkout: the command stops with a message if you are on another branch, if local `main` does not match `origin/main`, or if `.bestpractices.json` has uncommitted changes. Every passing criterion must be `Met`, `Unmet`, or `N/A`; a `?`/unknown status is rejected because it means "not assessed", not "unmet". Clearing a status back to unknown is not supported by the URL mechanism; edit that field manually if needed.
+
 ---
 
 ## 🛠️ Technology Stack
