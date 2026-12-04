@@ -21,6 +21,9 @@
   <a href="https://github.com/lior21/SunderSeed/actions/workflows/codeql.yml">
     <img src="https://github.com/lior21/SunderSeed/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
   </a>
+  <a href="https://github.com/lior21/SunderSeed/actions/workflows/ci.yml">
+    <img src="https://github.com/lior21/SunderSeed/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/lior21/SunderSeed">
     <img src="https://api.scorecard.dev/projects/github.com/lior21/SunderSeed/badge" alt="OpenSSF Scorecard">
   </a>
