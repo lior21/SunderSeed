@@ -8,13 +8,13 @@
   "description_good_justification": "The project README (https://github.com/lior21/SunderSeed#readme) succinctly explains that SunderSeed is an offline-capable tool that splits a 12-word BIP-39 seed phrase into 20-word SLIP-0039 shares and recovers it when the required threshold is met.",
 
   "interact_status": "Met",
-  "interact_justification": "The repository provides obtaining and build instructions, GitHub Issues for bug reports and feature requests (https://github.com/lior21/SunderSeed/issues), and pull requests for contributions.",
+  "interact_justification": "The README explains how to obtain, build, and run the software and points to GitHub Issues for feedback and to CONTRIBUTING.md for the contribution process. https://github.com/lior21/SunderSeed#readme",
 
   "contribution_status": "Met",
-  "contribution_justification": "The project is public on GitHub and uses issues and pull requests for contributions. https://github.com/lior21/SunderSeed",
+  "contribution_justification": "README.md and CONTRIBUTING.md explain that issues are used for bug reports and feature requests and that changes are proposed through pull requests against main. https://github.com/lior21/SunderSeed/blob/main/CONTRIBUTING.md",
 
-  "contribution_requirements_status": "Unmet",
-  "contribution_requirements_justification": "No CONTRIBUTING file currently documents contribution requirements or coding standards, so the requirements for acceptable contributions are not yet documented.",
+  "contribution_requirements_status": "Met",
+  "contribution_requirements_justification": "CONTRIBUTING.md documents the contribution process and requirements, including TypeScript strict mode and oxlint, conventional commit prefixes, the test policy, documentation updates, and the security and air-gap constraints. https://github.com/lior21/SunderSeed/blob/main/CONTRIBUTING.md",
 
   "floss_license_status": "Unmet",
   "floss_license_justification": "Currently licensed under PolyForm Strict License 1.0.0, which restricts commercial use and is a source-available license rather than a FLOSS license.",
@@ -56,16 +56,16 @@
   "repo_distributed_justification": "Git is a distributed version control system; the repository is hosted on GitHub.",
 
   "version_unique_status": "Met",
-  "version_unique_justification": "Releases are identified by unique semantic version tags from v0.0.1 through v0.7.29. https://github.com/lior21/SunderSeed/tags",
+  "version_unique_justification": "Each release is identified by a unique semantic version tag (vMAJOR.MINOR.PATCH) created automatically by the deploy workflow; the full public tag list is at https://github.com/lior21/SunderSeed/tags",
 
   "version_semver_status": "Met",
-  "version_semver_justification": "Version tags follow SemVer (vMAJOR.MINOR.PATCH), for example v0.7.29. https://github.com/lior21/SunderSeed/tags",
+  "version_semver_justification": "The deploy workflow creates SemVer-format tags (vMAJOR.MINOR.PATCH) automatically; the public tag list at https://github.com/lior21/SunderSeed/tags shows the current examples.",
 
   "version_tags_status": "Met",
-  "version_tags_justification": "Each release is identified by a git tag (v0.0.1 through v0.7.29). https://github.com/lior21/SunderSeed/tags",
+  "version_tags_justification": "Every release is identified by a git tag created automatically by the deploy workflow; the public tag list is at https://github.com/lior21/SunderSeed/tags",
 
   "release_notes_status": "Unmet",
-  "release_notes_justification": "No CHANGELOG/NEWS file and no GitHub Releases are currently published; version tags exist but do not include human-readable release notes.",
+  "release_notes_justification": "The deploy workflow creates a version tag on every merge to main, but the project does not maintain a CHANGELOG/NEWS file or publish GitHub Releases with human-readable release notes. Commit history is not used as a substitute for release notes.",
 
   "release_notes_vulns_status": "N/A",
   "release_notes_vulns_justification": "No release notes exist and there are no publicly known vulnerabilities fixed in a release, so this criterion is not applicable.",
@@ -107,7 +107,7 @@
   "test_justification": "An automated Vitest suite covers the SLIP-39 service and React components, including property-based/fuzz tests with fast-check; it runs via npm test in CI. https://github.com/lior21/SunderSeed/tree/main/src",
 
   "test_invocation_status": "Met",
-  "test_invocation_justification": "The suite runs with the standard npm test command (vitest run); coverage is available via npm run test:coverage. https://github.com/lior21/SunderSeed/blob/main/package.json",
+  "test_invocation_justification": "The suite runs with the standard npm test command (vitest run); coverage is available via npm run test:coverage. Both commands are documented in README.md and used by CI. https://github.com/lior21/SunderSeed/blob/main/README.md",
 
   "test_most_status": "Met",
   "test_most_justification": "Unit and property-based tests cover the crypto service (split, recover, metadata, pruning) and the Generator, Recoverer, and MnemonicInput UI flows; npm run test:coverage reports statement and branch coverage.",
@@ -116,13 +116,13 @@
   "test_continuous_integration_justification": "GitHub Actions runs lint, tests, and build on every pull request and reuses the same workflow before deployment. https://github.com/lior21/SunderSeed/tree/main/.github/workflows",
 
   "test_policy_status": "Met",
-  "test_policy_justification": "CI fails pull requests when lint, tests, or build fail, so new functionality must keep the automated suite green before merging. https://github.com/lior21/SunderSeed/blob/main/.github/workflows/ci.yml",
+  "test_policy_justification": "CONTRIBUTING.md documents that behavior changes must add tests, and CI fails pull requests when lint, tests, or build fail, so new functionality must keep the automated suite green before merging. https://github.com/lior21/SunderSeed/blob/main/CONTRIBUTING.md",
 
   "tests_are_added_status": "Met",
   "tests_are_added_justification": "Tests exist for the current functionality (App, Generator, Recoverer, MnemonicInput, slip39Service) and are a required CI gate; test files live next to the code they cover.",
 
-  "tests_documented_added_status": "Unmet",
-  "tests_documented_added_justification": "The policy is informal and enforced by CI; there is no CONTRIBUTING file that documents it for change proposals.",
+  "tests_documented_added_status": "Met",
+  "tests_documented_added_justification": "CONTRIBUTING.md and .github/pull_request_template.md document the test policy for change proposals: behavior changes must add tests beside the code, property-based tests use fast-check, and the pull request must pass npm run lint && npm test && npm run build. https://github.com/lior21/SunderSeed/blob/main/CONTRIBUTING.md",
 
   "warnings_status": "Met",
   "warnings_justification": "The build enables TypeScript strict mode (tsc -b) and oxlint (npm run lint) with the react, typescript, and oxc plugins; react/rules-of-hooks is configured as an error. https://github.com/lior21/SunderSeed/blob/main/.oxlintrc.json",

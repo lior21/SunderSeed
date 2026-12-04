@@ -66,7 +66,7 @@ For maximum security when handling cryptocurrency wallet seed phrases:
 
 ### Local Development
 
-Ensure you have [Node.js](https://nodejs.org/) (v18+) installed.
+Ensure you have [Node.js](https://nodejs.org/) 22 installed (the version used by CI).
 
 ```bash
 # Clone the repository
@@ -90,10 +90,12 @@ npm run build
 
 The compiled standalone tool will be output to `dist/index.html`. You can open this file directly in any modern web browser without internet connection.
 
-### Code Quality & Linting
+### Code Quality, Linting & Tests
 
 ```bash
 npm run lint
+npm test
+npm run test:coverage
 ```
 
 ---
@@ -107,6 +109,20 @@ npm run lint
   - [`@scure/bip39`](https://github.com/paulmillr/scure-bip39) by Paul Miller (noble/scure) for BIP-39 mnemonic verification & entropy conversion.
   - [`slip39`](https://github.com/ilap/slip39-js) (`ilap/slip39-js`) implementing the [SatoshiLabs SLIP-0039](https://github.com/satoshilabs/slips/blob/master/slip-0039.md) Shamir's Secret Sharing specification.
 - **Icons**: [Lucide React](https://lucide.dev/)
+
+---
+
+## 🤝 Contributing
+
+Bug reports and feature requests go to [GitHub Issues](https://github.com/lior21/SunderSeed/issues); code changes are proposed through pull requests against `main`. The contribution process, coding standards, test policy, and documentation rules are documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Before opening a pull request, run the same gate as CI:
+
+```bash
+npm run lint && npm test && npm run build
+```
+
+Use conventional commit prefixes (`feat:`, `fix:`, `docs:`, `ci:`, `test:`, `chore:`). Please report security issues privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ---
 
