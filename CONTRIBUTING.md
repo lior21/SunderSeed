@@ -47,7 +47,10 @@ conventional commit message.
 
 - TypeScript strict mode must pass (`tsc -b`); avoid `any` unless there is a
   documented reason.
-- `npm run lint` (oxlint) must pass. React hooks rules are treated as errors.
+- `npm run lint` (oxlint plus the em dash check) must pass. React hooks rules
+  are treated as errors. Use `npm run lint:fix` to apply automatic fixes.
+- Do not use em dashes in code, comments, docs, or UI copy. The lint check
+  rewrites each one as `- ` (or `-` when a space already follows).
 - Follow the existing structure, naming, and style of the surrounding code.
 - No network calls, telemetry, analytics, remote fonts, or remote assets. The
   Content Security Policy is `default-src 'none'` and `connect-src 'none'`.
@@ -77,14 +80,14 @@ conventional commit message.
 Update documentation in the same pull request when behavior, formats, commands,
 URLs, or security guidance change. Relevant files include:
 
-- `README.md` — features, formats, commands, Node version, stack, and badges.
-- `.bestpractices.json` — the OpenSSF Best Practices self-assessment. After
+- `README.md` - features, formats, commands, Node version, stack, and badges.
+- `.bestpractices.json` - the OpenSSF Best Practices self-assessment. After
   editing it, run `npm run bestpractices` and save the printed review URLs.
-- `SECURITY.md` — scope, supported versions, reporting, and advisories.
+- `SECURITY.md` - scope, supported versions, reporting, and advisories.
 - `index.html`, `public/site.webmanifest`, `public/sitemap.xml`,
-  `public/robots.txt`, and `public/_redirects` — name, description, URL, and
+  `public/robots.txt`, and `public/_redirects` - name, description, URL, and
   routing.
-- `AGENTS.md` — the documentation map and repository rules.
+- `AGENTS.md` - the documentation map and repository rules.
 
 Keep documentation and source comments in English.
 

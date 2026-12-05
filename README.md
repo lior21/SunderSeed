@@ -97,6 +97,7 @@ The compiled standalone tool will be output to `dist/index.html`. You can open t
 
 ```bash
 npm run lint
+npm run lint:fix
 npm test
 npm run test:coverage
 ```
