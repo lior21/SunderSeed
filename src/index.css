@@ -11,6 +11,9 @@
       -apple-system,
       sans-serif;
     min-height: 100vh;
+    /* Avoid a page taller than the visible area on mobile, where 100vh is the
+       large viewport (address bar collapsed) and would cut off fixed overlays. */
+    min-height: 100dvh;
     overflow-x: hidden;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
@@ -23,6 +26,12 @@
   html.light body {
     background-color: #f8fafc;
     color: #0f172a;
+  }
+
+  /* Keep the page behind an open modal from scrolling on mobile, which would
+     move browser UI and resize the dynamic viewport while the modal is open. */
+  html:has([aria-modal="true"]) {
+    overflow: hidden;
   }
 }
 
