@@ -35,10 +35,19 @@
   }
 }
 
-/* Custom Scrollbar */
+/* Scrollbar. The app draws its own thin thumb, which means the browser reserves
+   a classic scrollbar track that takes space from the content. Reserve that
+   space on both sides (scrollbar-gutter) so centered and padded layouts keep
+   equal left and right gaps whether or not a scroller actually overflows.
+   The gutter is scoped to real scrollers (html plus .scroll-gutter) instead of
+   every element, so non-scrolling content does not carry phantom side gaps. */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
+}
+html,
+.scroll-gutter {
+  scrollbar-gutter: stable both-edges;
 }
 html.dark ::-webkit-scrollbar-track {
   background: #0f172a;

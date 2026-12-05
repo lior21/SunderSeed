@@ -344,7 +344,9 @@ function App() {
         </div>
       </main>
 
-      {/* How It Works Modal */}
+      {/* How It Works Modal. The backdrop owns the dynamic viewport height so the
+          dialog, capped to the backdrop's inner area, always fits the visible
+          screen area when mobile browser chrome is shown. */}
       {isHowItWorksOpen && (
         <div
           className="fixed inset-0 z-50 h-[100dvh] flex items-center justify-center p-4 sm:p-6 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm print-hidden"
@@ -358,25 +360,28 @@ function App() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="how-it-works-modal-title"
-            className="w-full max-w-4xl max-h-[88dvh] flex flex-col rounded-2xl bg-slate-50 dark:bg-[#0b1322] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+            className="w-full max-w-4xl max-h-full flex flex-col rounded-2xl bg-slate-50 dark:bg-[#0b1322] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 shrink-0">
-              <h2
-                id="how-it-works-modal-title"
-                className="text-lg font-bold text-slate-900 dark:text-slate-100"
-              >
-                How It Works
-              </h2>
+            <div className="flex items-center justify-between gap-3 pl-5 pr-2 py-3 sm:pl-8 sm:pr-4 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/60 shrink-0">
+              <div className="flex min-w-0 items-center gap-2">
+                <QuestionMark className="h-5 w-5 shrink-0 text-emerald-500 dark:text-emerald-400" />
+                <h2
+                  id="how-it-works-modal-title"
+                  className="min-w-0 truncate text-lg font-bold text-slate-900 dark:text-slate-100"
+                >
+                  How It Works
+                </h2>
+              </div>
               <button
                 type="button"
                 onClick={closeHowItWorks}
                 aria-label="Close How It Works"
-                className="h-8 w-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="h-9 w-9 shrink-0 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="overflow-y-auto overscroll-contain p-4 sm:p-6">
+            <div className="overflow-y-auto overscroll-contain scroll-gutter">
               <HowItWorks />
             </div>
           </div>

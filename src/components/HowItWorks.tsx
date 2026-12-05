@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronDown, QuestionMark } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { SplitFlowDiagram, RecoverFlowDiagram } from "./SeedFlowDiagram";
 
 interface FaqItem {
@@ -291,60 +291,45 @@ export function HowItWorks() {
   };
 
   return (
-    <section
-      aria-labelledby="how-it-works-heading"
-      className="print-hidden bg-white/80 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-sm"
-    >
-      <div className="flex items-center gap-2.5 mb-5">
-        <QuestionMark className="w-5 h-5 text-emerald-500 dark:text-emerald-400 shrink-0" />
-        <h2
-          id="how-it-works-heading"
-          className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100"
-        >
-          How It Works
-        </h2>
-      </div>
+    <div className="divide-y divide-slate-200 dark:divide-slate-800/80">
+      {FAQ_ITEMS.map((item) => {
+        const isOpen = openIds.has(item.id);
+        const panelId = `faq-panel-${item.id}`;
+        const buttonId = `faq-button-${item.id}`;
 
-      <div className="divide-y divide-slate-200 dark:divide-slate-800/80">
-        {FAQ_ITEMS.map((item) => {
-          const isOpen = openIds.has(item.id);
-          const panelId = `faq-panel-${item.id}`;
-          const buttonId = `faq-button-${item.id}`;
+        return (
+          <div key={item.id}>
+            <button
+              id={buttonId}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => toggleItem(item.id)}
+              className="w-full flex items-center justify-between gap-4 px-5 sm:px-8 py-5 text-left text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+            >
+              <span>{item.question}</span>
+              <ChevronDown
+                className={`w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0 transition-transform duration-200 ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
 
-          return (
-            <div key={item.id}>
-              <button
-                id={buttonId}
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => toggleItem(item.id)}
-                className="w-full flex items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+            {isOpen && (
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className="px-5 sm:px-8 pt-2 pb-3"
               >
-                <span>{item.question}</span>
-                <ChevronDown
-                  className={`w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0 transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {isOpen && (
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className="pt-2 pb-3"
-                >
-                  {item.answer}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
+                {item.answer}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
