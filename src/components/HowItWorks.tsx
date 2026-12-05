@@ -291,7 +291,7 @@ export function HowItWorks() {
   };
 
   return (
-    <div className="px-5 sm:px-8 divide-y divide-slate-200 dark:divide-slate-800/80">
+    <div className="divide-y divide-slate-200 dark:divide-slate-800/80">
       {FAQ_ITEMS.map((item) => {
         const isOpen = openIds.has(item.id);
         const panelId = `faq-panel-${item.id}`;
@@ -305,7 +305,7 @@ export function HowItWorks() {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => toggleItem(item.id)}
-              className="w-full flex items-center justify-between gap-4 py-5 text-left text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+              className="w-full flex items-center justify-between gap-4 px-5 sm:px-8 py-5 text-left text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
             >
               <span>{item.question}</span>
               <ChevronDown
@@ -321,7 +321,7 @@ export function HowItWorks() {
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className="pt-2 pb-3"
+                className="px-5 sm:px-8 pt-2 pb-3"
               >
                 {item.answer}
               </div>
