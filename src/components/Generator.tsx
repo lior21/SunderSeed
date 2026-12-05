@@ -224,7 +224,7 @@ export default function Generator() {
                 <button
                   type="button"
                   onClick={() => setIsAdvanced(false)}
-                  className={`flex-1 py-2 text-center rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                  className={`flex-1 py-2 text-center text-balance rounded-lg text-sm font-medium transition-all cursor-pointer ${
                     !isAdvanced
                       ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-300/40 dark:hover:bg-slate-800/40"
@@ -235,7 +235,7 @@ export default function Generator() {
                 <button
                   type="button"
                   onClick={() => setIsAdvanced(true)}
-                  className={`flex-1 py-2 text-center rounded-lg text-sm font-medium transition-all cursor-pointer ${
+                  className={`flex-1 py-2 text-center text-balance rounded-lg text-sm font-medium transition-all cursor-pointer ${
                     isAdvanced
                       ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-300/40 dark:hover:bg-slate-800/40"
@@ -319,7 +319,7 @@ export default function Generator() {
                       </button>
                     </div>
 
-                    <div className="space-y-4 max-h-80 overflow-y-auto pr-1">
+                    <div className="space-y-4 max-h-80 overflow-y-auto pr-1 scroll-gutter">
                       {groups.map((group, idx) => (
                         <div
                           key={group.id}

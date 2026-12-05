@@ -956,7 +956,7 @@ export default function Recoverer() {
 
           {/* Expanded Content Area */}
           {!isDockCollapsed && (
-            <div className="pt-2.5 space-y-2.5 max-h-[70vh] overflow-y-auto pr-0.5 animate-fade-in">
+            <div className="pt-2.5 space-y-2.5 max-h-[70vh] overflow-y-auto pr-0.5 animate-fade-in scroll-gutter">
               {/* Single-Group Shares Presentation */}
               {sessionMeta && isSingleGroup && (
                 <div
