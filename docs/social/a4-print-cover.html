@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SunderSeed - A4 print preview</title>
+    <!--
+      Social cover showing the real A4 print layout, light theme only.
+
+      Use:
+        Open this file directly in a browser and screenshot the window.
+        The A4 sheet is rendered at its real CSS size (210 x 297 mm, 794 x
+        1123 px at 96 dpi), so on most screens its bottom edge falls below
+        the viewport. That is intentional: the sheet starts below the logo
+        and the screenshot cuts it off at the bottom of the screen.
+
+      The sheet reuses the print styles from src/index.css (6 cards per page,
+        dashed cut lines, 20 words per card). The six shares are real SLIP-39
+        mnemonics of a random, discarded seed, marked by the SAMPLE DATA
+        watermark across the page.
+
+      Not part of the app: docs/ is not built or deployed, only dist/ is.
+    -->
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-a: #ffffff;
+        --bg-b: #eef4fb;
+        --glow-cyan: rgba(6, 182, 212, 0.1);
+        --glow-blue: rgba(37, 99, 235, 0.08);
+        --text: #334155;
+        --text-muted: #64748b;
+        --text-soft: #94a3b8;
+
+        /* Same unit and stage geometry as split-recover-cover.html, so the
+           lockup and tagline land in exactly the same size and place. */
+        --vh: 100vh;
+        --vh: 100svh;
+        --u: min(1vw, 1.7778vh);
+        --u: min(1vw, 1.7778svh);
+        --stage-w: min(100vw, 177.78vh);
+        --stage-w: min(100vw, 177.78svh);
+        --stage-h: min(56.25vw, var(--vh));
+        --pad-x: calc((100vw - var(--stage-w)) / 2 + 3.5 * var(--u));
+        --pad-y: calc((var(--vh) - var(--stage-h)) / 2 + 3.2 * var(--u));
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+
+      body {
+        overflow: hidden;
+        background:
+          radial-gradient(58% 62% at 34% 48%, var(--glow-cyan), transparent 72%),
+          radial-gradient(58% 64% at 68% 52%, var(--glow-blue), transparent 72%),
+          radial-gradient(130% 130% at 50% 50%, var(--bg-a), var(--bg-b));
+        background-attachment: fixed;
+        font-family:
+          ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, #334155 1px, transparent 1px),
+          linear-gradient(to bottom, #334155 1px, transparent 1px);
+        background-size: 48px 48px;
+        opacity: 0.05;
+        -webkit-mask-image: radial-gradient(
+          ellipse 70% 70% at 50% 50%,
+          #000 15%,
+          transparent 72%
+        );
+        mask-image: radial-gradient(
+          ellipse 70% 70% at 50% 50%,
+          #000 15%,
+          transparent 72%
+        );
+      }
+
+      .page {
+        position: relative;
+        padding: var(--pad-y) var(--pad-x) 0;
+        font-size: var(--u);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2em;
+      }
+
+      .lockup {
+        display: block;
+        height: 4.2em;
+        width: auto;
+        flex-shrink: 0;
+      }
+
+      #ssWordCover stop:nth-child(1) {
+        stop-color: #0e7490;
+      }
+
+      #ssWordCover stop:nth-child(2) {
+        stop-color: #0284c7;
+      }
+
+      #ssWordCover stop:nth-child(3) {
+        stop-color: #1d4ed8;
+      }
+
+      .tagline {
+        margin: 0;
+        font-size: 0.86em;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .sheet-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 2em;
+      }
+
+      /* --- A4 sheet at real size (210 x 297 mm) --------------------------- */
+      .sheet {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 10mm 15mm;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow:
+          0 24px 70px rgba(15, 23, 42, 0.16),
+          0 2px 8px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #0f172a;
+        font-family:
+          ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+      }
+
+      /* SAMPLE DATA watermark, "classified document" style */
+      .watermark {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        overflow: hidden;
+      }
+
+      .watermark span {
+        display: block;
+        font-size: 46px;
+        font-weight: 900;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: rgba(180, 83, 9, 0.12);
+        transform: rotate(-28deg);
+      }
+
+      .watermark span:nth-child(2) {
+        margin-left: 70px;
+      }
+
+      .watermark span:nth-child(3) {
+        margin-right: 70px;
+      }
+
+      /* Print header (same values as src/index.css) */
+      .print-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8mm;
+        padding-bottom: 4mm;
+        border-bottom: 1px solid #cbd5e1;
+      }
+
+      .header-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+      }
+
+      .header-text-container {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        line-height: 1.2;
+      }
+
+      .header-title .badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+        color: #0284c7;
+        border-radius: 4px;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        line-height: 1;
+      }
+
+      .header-subtitle {
+        font-size: 10px;
+        font-weight: 500;
+        color: #64748b;
+        line-height: 1.2;
+      }
+
+      /* Cards */
+      .cards-grid-2col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8mm 10mm;
+      }
+
+      .share-block {
+        page-break-inside: avoid;
+      }
+
+      .metadata-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+        padding: 0 4px;
+      }
+
+      .metadata-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: #1e1b4b;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .card {
+        border: 2px dashed #64748b;
+        border-radius: 12px;
+        padding: 12px;
+        background: #ffffff;
+        position: relative;
+      }
+
+      .card::after {
+        content: "\2702";
+        position: absolute;
+        top: -11px;
+        left: 62%;
+        transform: translateX(-62%);
+        font-size: 12px;
+        color: #64748b;
+        background: #ffffff;
+        padding: 0 6px;
+      }
+
+      .words-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .word-cell {
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 4px 6px;
+        background: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 34px;
+      }
+
+      .word-index {
+        font-size: 8px;
+        font-weight: 600;
+        color: #94a3b8;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        margin-bottom: 2px;
+        line-height: 1;
+      }
+
+      .word-text {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #0f172a;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        word-break: break-all;
+        line-height: 1;
+      }
+
+      /* Print footer */
+      .print-footer {
+        margin-top: auto;
+        padding-top: 3mm;
+        border-top: 1px solid #cbd5e1;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .print-footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .print-footer-subrow {
+        margin-top: 1px;
+      }
+
+      .print-footer-repo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .print-footer-repo .repo-name {
+        font-size: 11px;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .print-footer-timestamp {
+        font-size: 9px;
+        color: #64748b;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .print-footer-page {
+        font-size: 9px;
+        font-weight: 600;
+        color: #475569;
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      .page-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 2em;
+        padding-bottom: 2em;
+        font-size: 0.82em;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-soft);
+      }
+
+      .page-footer .url {
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <!-- Lockup is inlined from docs/branding/lockup-dark.svg -->
+        <svg
+          class="lockup"
+          viewBox="0 0 280 64"
+          fill="none"
+          role="img"
+          aria-label="SunderSeed"
+        >
+          <defs>
+            <linearGradient id="ssTileCover" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#06b6d4" />
+              <stop offset="0.5" stop-color="#0ea5e9" />
+              <stop offset="1" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="ssWordCover" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a5f3fc" />
+              <stop offset="0.55" stop-color="#bae6fd" />
+              <stop offset="1" stop-color="#bfdbfe" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="0" width="64" height="64" rx="16" fill="url(#ssTileCover)" />
+          <g transform="translate(36,32) scale(0.8) translate(-31,-31.5)">
+            <path
+              d="M28 5 L18 22 L12 40 L16 52 L28 58 L38 56 L46 44 L50 28 L40 10 L34 6 Z"
+              fill="#ffffff"
+            />
+          </g>
+          <text
+            x="84"
+            y="44"
+            font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="34"
+            font-weight="700"
+            letter-spacing="-0.8"
+            fill="url(#ssWordCover)"
+          >
+            SunderSeed
+          </text>
+        </svg>
+
+        <p class="tagline">A4 &middot; 210 &times; 297 mm &middot; Ready to print</p>
+      </header>
+
+      <div class="sheet-wrap">
+        <div class="sheet" role="img" aria-label="A4 print preview with six share cards of sample words">
+          <div class="watermark" aria-hidden="true">
+            <span>Sample Data</span>
+            <span>Sample Data</span>
+            <span>Sample Data</span>
+          </div>
+
+          <div class="print-header">
+            <div class="header-logo">
+              <svg viewBox="0 0 64 64" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M28 5 L18 22 L12 40 L16 52 L28 58 L38 56 L46 44 L50 28 L40 10 L34 6 Z" />
+              </svg>
+            </div>
+            <div class="header-text-container">
+              <div class="header-title">
+                SunderSeed <span class="badge">SLIP39</span>
+              </div>
+              <div class="header-subtitle">
+                Shamir's Secret Sharing for Mnemonic Seeds
+              </div>
+            </div>
+          </div>
+
+          <div class="cards-grid-2col">
+            <!-- Share #1 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #1</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">acne</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">advocate</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">fiscal</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">beard</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">railroad</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">safari</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">legal</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">screw</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">daisy</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">facility</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">theater</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">theory</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">voting</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">acid</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">drink</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">express</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">tension</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share #2 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #2</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">agree</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">artist</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">spend</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">ancient</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">density</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">club</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">hunting</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">pancake</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">heat</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">artwork</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">counter</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">grasp</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">mixed</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">beard</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">step</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">yelp</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">soldier</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share #3 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #3</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">amazing</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">alive</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">march</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">invasion</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">eclipse</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">kernel</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">agency</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">divorce</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">aspect</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">amuse</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">lunar</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">unfold</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">bulge</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">priest</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">spelling</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">alien</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">bolt</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share #4 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #4</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">arcade</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">amount</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">aspect</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">helpful</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">seafood</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">package</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">trouble</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">freshman</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">evoke</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">fawn</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">example</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">hairy</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">laundry</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">response</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">diagnose</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">rapids</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">clock</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share #5 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #5</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">axle</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">daisy</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">round</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">dough</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">uncover</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">geology</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">license</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">galaxy</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">oral</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">cause</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">party</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">tricycle</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">payroll</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">chest</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">damage</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">result</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">dragon</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Share #6 -->
+            <div class="share-block">
+              <div class="metadata-container">
+                <span class="metadata-title">Share #6</span>
+              </div>
+              <div class="card">
+                <div class="words-grid">
+                  <div class="word-cell"><span class="word-index">01</span><span class="word-text">toxic</span></div>
+                  <div class="word-cell"><span class="word-index">02</span><span class="word-text">wisdom</span></div>
+                  <div class="word-cell"><span class="word-index">03</span><span class="word-text">academic</span></div>
+                  <div class="word-cell"><span class="word-index">04</span><span class="word-text">bishop</span></div>
+                  <div class="word-cell"><span class="word-index">05</span><span class="word-text">cause</span></div>
+                  <div class="word-cell"><span class="word-index">06</span><span class="word-text">elbow</span></div>
+                  <div class="word-cell"><span class="word-index">07</span><span class="word-text">category</span></div>
+                  <div class="word-cell"><span class="word-index">08</span><span class="word-text">hazard</span></div>
+                  <div class="word-cell"><span class="word-index">09</span><span class="word-text">lobe</span></div>
+                  <div class="word-cell"><span class="word-index">10</span><span class="word-text">holy</span></div>
+                  <div class="word-cell"><span class="word-index">11</span><span class="word-text">dive</span></div>
+                  <div class="word-cell"><span class="word-index">12</span><span class="word-text">tactics</span></div>
+                  <div class="word-cell"><span class="word-index">13</span><span class="word-text">knit</span></div>
+                  <div class="word-cell"><span class="word-index">14</span><span class="word-text">hairy</span></div>
+                  <div class="word-cell"><span class="word-index">15</span><span class="word-text">hesitate</span></div>
+                  <div class="word-cell"><span class="word-index">16</span><span class="word-text">script</span></div>
+                  <div class="word-cell"><span class="word-index">17</span><span class="word-text">deploy</span></div>
+                  <div class="word-cell"><span class="word-index">18</span><span class="word-text">silent</span></div>
+                  <div class="word-cell"><span class="word-index">19</span><span class="word-text">arcade</span></div>
+                  <div class="word-cell"><span class="word-index">20</span><span class="word-text">aluminum</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="print-footer">
+            <div class="print-footer-row">
+              <div class="print-footer-repo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#334155" aria-hidden="true">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span class="repo-name">lior21/SunderSeed</span>
+              </div>
+            </div>
+            <div class="print-footer-row print-footer-subrow">
+              <span class="print-footer-timestamp">
+                Generated: 2026-12-05 12:00:00
+              </span>
+              <span class="print-footer-page">Page 1 of 1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        <span class="url">sunderseed.pages.dev</span>
+        <span>Cut along the dashed guides &middot; Print at 100%</span>
+      </div>
+    </div>
+  </body>
+</html>
