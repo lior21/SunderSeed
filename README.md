@@ -51,6 +51,7 @@ SunderSeed is a browser-based, offline-capable cryptographic tool designed to sp
 - **🖨️ Printable A4 Share Cards**: Built-in, clean print templates for physical paper backups with grid alignment, metadata tags, versioning, and timestamps.
 - **💻 100% Client-Side & Air-Gapped**: Zero network requests, no external tracking, no backend dependencies.
 - **📄 Single-File Offline Executable**: Export the entire application as a single self-contained `.html` file (`Ctrl+S` or header download) to run safely on air-gapped, offline hardware.
+- **📖 Built-in How It Works Guide**: A plain-language walkthrough of splitting and recovery for first-time users, with expandable technical detail, flow diagrams, and FAQs covering supported secrets, typo recovery, the security model, and licensing.
 - **🌓 Dark & Light Mode**: Modern, accessible UI built with React 19, TypeScript, and Tailwind CSS v4.
 
 ---
