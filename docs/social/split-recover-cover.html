@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SunderSeed - Split and Recover flow cover</title>
+    <!--
+      Social post cover, 16:9, self-contained (no network, no build step).
+
+      Use:
+        Open this file directly in a browser and screenshot the window.
+        The layout is a fixed 16:9 stage scaled to the viewport, so it fills
+        a maximized 16:9 window edge to edge with no scrollbars.
+        Light is the default; add ?theme=dark for the dark variant.
+        DevTools device toolbar at 1600x900 gives an exact, reproducible crop.
+
+      Not part of the app: docs/ is not built or deployed, only dist/ is.
+      The tagline and footer are the only invented copy; delete those blocks
+      if you want the page to be logo + diagrams only.
+    -->
+    <style>
+      :root {
+        color-scheme: light;
+        --bg-a: #ffffff;
+        --bg-b: #eef4fb;
+        --glow-cyan: rgba(6, 182, 212, 0.10);
+        --glow-blue: rgba(37, 99, 235, 0.08);
+        --grid-color: #334155;
+        --grid-opacity: 0.05;
+        --grid-fade: 0.9;
+
+        --panel-bg: rgba(255, 255, 255, 0.78);
+        --panel-border: #e2e8f0;
+
+        --text: #334155;
+        --text-strong: #0f172a;
+        --text-muted: #64748b;
+        --text-soft: #94a3b8;
+
+        --card: #f8fafc;
+        --card-solid: #ffffff;
+        --card-stroke: #cbd5e1;
+        --word: #e2e8f0;
+
+        --label-cyan: #0e7490;
+        --label-emerald: #047857;
+        --cyan: #06b6d4;
+        --emerald-arrow: #10b981;
+        --amber: #d97706;
+        --check: #10b981;
+        --lost-stroke: #94a3b8;
+
+        --s1: rgba(6, 182, 212, 0.55);
+        --s2: rgba(14, 165, 233, 0.55);
+        --s3: rgba(59, 130, 246, 0.55);
+        --bar1: rgba(6, 182, 212, 0.25);
+        --bar2: rgba(14, 165, 233, 0.25);
+        --bar3: rgba(59, 130, 246, 0.25);
+        --restored-stroke: rgba(16, 185, 129, 0.6);
+        --restored-bar: rgba(16, 185, 129, 0.25);
+
+        --badge-bg: #f1f5f9;
+        --badge-border: #cbd5e1;
+        --badge-text: #334155;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg-a: #0b1424;
+        --bg-b: #060b13;
+        --glow-cyan: rgba(6, 182, 212, 0.16);
+        --glow-blue: rgba(37, 99, 235, 0.14);
+        --grid-color: #94a3b8;
+        --grid-opacity: 0.045;
+        --grid-fade: 0.85;
+
+        --panel-bg: rgba(15, 23, 42, 0.55);
+        --panel-border: rgba(30, 41, 59, 0.85);
+
+        --text: #e2e8f0;
+        --text-strong: #f1f5f9;
+        --text-muted: #94a3b8;
+        --text-soft: #64748b;
+
+        --card: #020617;
+        --card-solid: #0f172a;
+        --card-stroke: #334155;
+        --word: #1e293b;
+
+        --label-cyan: #67e8f9;
+        --label-emerald: #6ee7b7;
+        --cyan: #22d3ee;
+        --emerald-arrow: #34d399;
+        --amber: #fbbf24;
+        --check: #10b981;
+        --lost-stroke: #475569;
+
+        --s1: rgba(34, 211, 238, 0.5);
+        --s2: rgba(56, 189, 248, 0.5);
+        --s3: rgba(96, 165, 250, 0.5);
+        --bar1: rgba(34, 211, 238, 0.2);
+        --bar2: rgba(56, 189, 248, 0.2);
+        --bar3: rgba(96, 165, 250, 0.2);
+        --restored-stroke: rgba(52, 211, 153, 0.55);
+        --restored-bar: rgba(52, 211, 153, 0.2);
+
+        --badge-bg: rgba(30, 41, 59, 0.9);
+        --badge-border: #334155;
+        --badge-text: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+
+      body {
+        overflow: hidden;
+        background:
+          radial-gradient(58% 62% at 34% 48%, var(--glow-cyan), transparent 72%),
+          radial-gradient(58% 64% at 68% 52%, var(--glow-blue), transparent 72%),
+          radial-gradient(130% 130% at 50% 50%, var(--bg-a), var(--bg-b));
+        font-family:
+          ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Faint blueprint grid, same treatment as the Open Graph card. */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+        background-size: 48px 48px;
+        opacity: var(--grid-opacity);
+        -webkit-mask-image: radial-gradient(
+          ellipse 70% 70% at 50% 50%,
+          #000 15%,
+          transparent 72%
+        );
+        mask-image: radial-gradient(
+          ellipse 70% 70% at 50% 50%,
+          #000 15%,
+          transparent 72%
+        );
+      }
+
+      /* Fixed 16:9 stage. 1em = 1% of the stage width, so every size scales
+         with the screenshot. */
+      .stage {
+        position: relative;
+        width: min(100vw, 177.78vh);
+        width: min(100vw, 177.78svh);
+        aspect-ratio: 16 / 9;
+        font-size: min(1vw, 1.7778vh);
+        font-size: min(1vw, 1.7778svh);
+        padding: 3.2em 3.5em;
+        display: flex;
+        flex-direction: column;
+        gap: 2.2em;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2em;
+      }
+
+      .lockup {
+        display: block;
+        height: 4.2em;
+        width: auto;
+      }
+
+      /* Wordmark gradient: deep blues on the light stage, pale cyan on dark. */
+      #ssWordCover stop:nth-child(1) {
+        stop-color: #0e7490;
+      }
+
+      #ssWordCover stop:nth-child(2) {
+        stop-color: #0284c7;
+      }
+
+      #ssWordCover stop:nth-child(3) {
+        stop-color: #1d4ed8;
+      }
+
+      html.dark #ssWordCover stop:nth-child(1) {
+        stop-color: #a5f3fc;
+      }
+
+      html.dark #ssWordCover stop:nth-child(2) {
+        stop-color: #bae6fd;
+      }
+
+      html.dark #ssWordCover stop:nth-child(3) {
+        stop-color: #bfdbfe;
+      }
+
+      .tagline {
+        margin: 0;
+        font-size: 0.86em;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .content {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .diagrams {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.4em;
+      }
+
+      .panel {
+        margin: 0;
+        padding: 1.3em 1.45em 1.45em;
+        border-radius: 1.1em;
+        border: 1px solid var(--panel-border);
+        background: var(--panel-bg);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 1em 2.4em rgba(15, 23, 42, 0.07);
+        display: flex;
+        flex-direction: column;
+        gap: 0.95em;
+      }
+
+      html.dark .panel {
+        box-shadow: 0 1.2em 3em rgba(2, 6, 23, 0.18);
+      }
+
+      .panel-label {
+        display: flex;
+        align-items: center;
+        gap: 0.55em;
+        font-size: 0.8em;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .panel-label::before {
+        content: "";
+        width: 0.42em;
+        height: 0.42em;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0.8em currentColor;
+        opacity: 0.9;
+      }
+
+      .panel-label.cyan {
+        color: var(--label-cyan);
+      }
+
+      .panel-label.emerald {
+        color: var(--label-emerald);
+      }
+
+      .diagram {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+      }
+
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2em;
+        font-size: 0.82em;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: var(--text-soft);
+      }
+
+      .footer .url {
+        color: var(--text-muted);
+      }
+
+      /* --- Diagram palette (mirrors SeedFlowDiagram.tsx dark/light values) --- */
+      .master-card {
+        fill: var(--card);
+        stroke: var(--card-stroke);
+        stroke-width: 1.25;
+      }
+
+      .restored-card {
+        fill: var(--card);
+        stroke: var(--restored-stroke);
+        stroke-width: 1.5;
+      }
+
+      .share-card {
+        fill: var(--card-solid);
+        stroke-width: 1.25;
+      }
+
+      .s1 {
+        stroke: var(--s1);
+      }
+
+      .s2 {
+        stroke: var(--s2);
+      }
+
+      .s3 {
+        stroke: var(--s3);
+      }
+
+      .share-lost {
+        fill: none;
+        stroke: var(--lost-stroke);
+        stroke-width: 1.25;
+        stroke-dasharray: 4 3;
+      }
+
+      .bar1 {
+        fill: var(--bar1);
+      }
+
+      .bar2 {
+        fill: var(--bar2);
+      }
+
+      .bar3 {
+        fill: var(--bar3);
+      }
+
+      .bar-restored {
+        fill: var(--restored-bar);
+      }
+
+      .word-line {
+        fill: var(--word);
+      }
+
+      .badge {
+        fill: var(--badge-bg);
+        stroke: var(--badge-border);
+        stroke-width: 1;
+      }
+
+      .badge-lock {
+        fill: var(--amber);
+      }
+
+      .badge-lock-stroke {
+        fill: none;
+        stroke: var(--amber);
+        stroke-width: 1.2;
+      }
+
+      .check {
+        fill: var(--check);
+      }
+
+      .t-strong {
+        fill: var(--text-strong);
+        font-weight: 600;
+      }
+
+      .t-share {
+        fill: var(--text-strong);
+        font-weight: 700;
+      }
+
+      .t-muted {
+        fill: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .t-lost {
+        fill: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .t-badge {
+        fill: var(--badge-text);
+        font-weight: 600;
+      }
+
+      .label-cyan {
+        fill: var(--label-cyan);
+        font-weight: 700;
+      }
+
+      .label-emerald {
+        fill: var(--label-emerald);
+        font-weight: 700;
+      }
+
+      .arrow-cyan {
+        stroke: var(--cyan);
+        stroke-width: 1.75;
+      }
+
+      .arrow-emerald {
+        stroke: var(--emerald-arrow);
+        stroke-width: 1.75;
+      }
+
+      .arrow-cyan-head {
+        fill: var(--cyan);
+      }
+
+      .arrow-emerald-head {
+        fill: var(--emerald-arrow);
+      }
+
+      @media print {
+        body {
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <header class="topbar">
+        <!-- Lockup is inlined from docs/branding/lockup-dark.svg -->
+        <svg
+          class="lockup"
+          viewBox="0 0 280 64"
+          fill="none"
+          role="img"
+          aria-label="SunderSeed"
+        >
+          <defs>
+            <linearGradient id="ssTileCover" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#06b6d4" />
+              <stop offset="0.5" stop-color="#0ea5e9" />
+              <stop offset="1" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="ssWordCover" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a5f3fc" />
+              <stop offset="0.55" stop-color="#bae6fd" />
+              <stop offset="1" stop-color="#bfdbfe" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="0" width="64" height="64" rx="16" fill="url(#ssTileCover)" />
+          <g transform="translate(36,32) scale(0.8) translate(-31,-31.5)">
+            <path
+              d="M28 5 L18 22 L12 40 L16 52 L28 58 L38 56 L46 44 L50 28 L40 10 L34 6 Z"
+              fill="#ffffff"
+            />
+          </g>
+          <text
+            x="84"
+            y="44"
+            font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="34"
+            font-weight="700"
+            letter-spacing="-0.8"
+            fill="url(#ssWordCover)"
+          >
+            SunderSeed
+          </text>
+        </svg>
+
+        <p class="tagline">BIP-39 &harr; SLIP-39 &middot; 100% offline</p>
+      </header>
+
+      <main class="content">
+        <div class="diagrams">
+          <figure
+            class="panel"
+            role="img"
+            aria-label="How splitting works: a 12-Word Master Seed (Crypto Wallet or Proton Recovery) is split N-of-M into Share 1, Share 2, and Share 3. 1 share alone reveals nothing."
+          >
+            <figcaption class="panel-label cyan">1 &middot; Split Flow</figcaption>
+            <svg class="diagram" viewBox="0 0 420 188" aria-hidden="true">
+              <defs>
+                <linearGradient
+                  id="ss-split-grad"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#2563eb" />
+                </linearGradient>
+                <marker
+                  id="ss-split-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path class="arrow-cyan-head" d="M 0 1.5 L 9 5 L 0 8.5 z" />
+                </marker>
+              </defs>
+
+              <!-- Master seed card -->
+              <g>
+                <rect
+                  class="master-card"
+                  x="4"
+                  y="38"
+                  width="152"
+                  height="92"
+                  rx="10"
+                />
+                <rect
+                  x="4"
+                  y="38"
+                  width="152"
+                  height="4"
+                  rx="2"
+                  fill="url(#ss-split-grad)"
+                  opacity="0.85"
+                />
+                <text
+                  x="80"
+                  y="62"
+                  text-anchor="middle"
+                  class="t-strong"
+                  font-size="11.5"
+                >
+                  12-Word Master Seed
+                </text>
+
+                <g class="word-line">
+                  <rect x="18" y="74" width="38" height="6" rx="3" />
+                  <rect x="61" y="74" width="38" height="6" rx="3" />
+                  <rect x="104" y="74" width="38" height="6" rx="3" />
+                  <rect x="18" y="86" width="38" height="6" rx="3" />
+                  <rect x="61" y="86" width="38" height="6" rx="3" />
+                  <rect x="104" y="86" width="38" height="6" rx="3" />
+                </g>
+
+                <text
+                  x="80"
+                  y="114"
+                  text-anchor="middle"
+                  class="t-muted"
+                  font-size="8.5"
+                  font-weight="500"
+                >
+                  Crypto Wallet &middot; Proton Recovery
+                </text>
+              </g>
+
+              <!-- Split arrow -->
+              <g>
+                <text
+                  x="204"
+                  y="72"
+                  text-anchor="middle"
+                  class="label-cyan"
+                  font-size="9.5"
+                >
+                  Split (N-of-M)
+                </text>
+                <line
+                  class="arrow-cyan"
+                  x1="164"
+                  y1="84"
+                  x2="242"
+                  y2="84"
+                  marker-end="url(#ss-split-arrow)"
+                />
+              </g>
+
+              <!-- Share #1 -->
+              <g>
+                <rect
+                  class="share-card s1"
+                  x="252"
+                  y="8"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="266" y="33" class="t-share" font-size="10.5">
+                  Share #1
+                </text>
+                <g class="bar1">
+                  <rect x="326" y="21" width="74" height="5" rx="2.5" />
+                  <rect x="326" y="30" width="56" height="5" rx="2.5" />
+                </g>
+              </g>
+
+              <!-- Share #2 -->
+              <g>
+                <rect
+                  class="share-card s2"
+                  x="252"
+                  y="58"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="266" y="83" class="t-share" font-size="10.5">
+                  Share #2
+                </text>
+                <g class="bar2">
+                  <rect x="326" y="71" width="74" height="5" rx="2.5" />
+                  <rect x="326" y="80" width="56" height="5" rx="2.5" />
+                </g>
+              </g>
+
+              <!-- Share #3 -->
+              <g>
+                <rect
+                  class="share-card s3"
+                  x="252"
+                  y="108"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="266" y="133" class="t-share" font-size="10.5">
+                  Share #3
+                </text>
+                <g class="bar3">
+                  <rect x="326" y="121" width="74" height="5" rx="2.5" />
+                  <rect x="326" y="130" width="56" height="5" rx="2.5" />
+                </g>
+              </g>
+
+              <!-- Caption badge -->
+              <g>
+                <rect
+                  class="badge"
+                  x="244"
+                  y="160"
+                  width="172"
+                  height="22"
+                  rx="11"
+                />
+                <rect
+                  class="badge-lock"
+                  x="255"
+                  y="170.5"
+                  width="7"
+                  height="5.5"
+                  rx="1.2"
+                />
+                <path
+                  class="badge-lock-stroke"
+                  d="M 256.5 170.5 V 168.5 A 2 2 0 0 1 260.5 168.5 V 170.5"
+                />
+                <text
+                  x="336"
+                  y="174.2"
+                  text-anchor="middle"
+                  class="t-badge"
+                  font-size="9"
+                >
+                  1 share alone reveals nothing
+                </text>
+              </g>
+            </svg>
+          </figure>
+
+          <figure
+            class="panel"
+            role="img"
+            aria-label="How recovery works: combine Share 1 and Share 3, even if Share 2 is lost, to restore the 12-Word Master Seed."
+          >
+            <figcaption class="panel-label emerald">
+              2 &middot; Recover Flow
+            </figcaption>
+            <svg class="diagram" viewBox="0 0 420 188" aria-hidden="true">
+              <defs>
+                <marker
+                  id="ss-recover-arrow"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path class="arrow-emerald-head" d="M 0 1.5 L 9 5 L 0 8.5 z" />
+                </marker>
+              </defs>
+
+              <!-- Share #1 (active) -->
+              <g>
+                <rect
+                  class="share-card s1"
+                  x="4"
+                  y="8"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="18" y="33" class="t-share" font-size="10.5">
+                  Share #1
+                </text>
+                <g class="bar1">
+                  <rect x="78" y="21" width="74" height="5" rx="2.5" />
+                  <rect x="78" y="30" width="56" height="5" rx="2.5" />
+                </g>
+              </g>
+
+              <!-- Share #2 (lost, dashed) -->
+              <g opacity="0.45">
+                <rect
+                  class="share-lost"
+                  x="4"
+                  y="58"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="18" y="83" class="t-lost" font-size="10.5">
+                  Share #2
+                </text>
+                <text
+                  x="152"
+                  y="82.5"
+                  text-anchor="end"
+                  class="t-lost"
+                  font-size="8.5"
+                >
+                  Lost / Missing
+                </text>
+              </g>
+
+              <!-- Share #3 (active) -->
+              <g>
+                <rect
+                  class="share-card s3"
+                  x="4"
+                  y="108"
+                  width="162"
+                  height="42"
+                  rx="8"
+                />
+                <text x="18" y="133" class="t-share" font-size="10.5">
+                  Share #3
+                </text>
+                <g class="bar3">
+                  <rect x="78" y="121" width="74" height="5" rx="2.5" />
+                  <rect x="78" y="130" width="56" height="5" rx="2.5" />
+                </g>
+              </g>
+
+              <text
+                x="85"
+                y="174"
+                text-anchor="middle"
+                class="t-muted"
+                font-size="9"
+                font-weight="500"
+              >
+                Any N shares (#1 + #3) are enough
+              </text>
+
+              <!-- Combine arrow -->
+              <g>
+                <text
+                  x="212"
+                  y="72"
+                  text-anchor="middle"
+                  class="label-emerald"
+                  font-size="9.5"
+                >
+                  Combine
+                </text>
+                <line
+                  class="arrow-emerald"
+                  x1="174"
+                  y1="84"
+                  x2="250"
+                  y2="84"
+                  marker-end="url(#ss-recover-arrow)"
+                />
+              </g>
+
+              <!-- Restored master seed -->
+              <g>
+                <rect
+                  class="restored-card"
+                  x="260"
+                  y="38"
+                  width="156"
+                  height="92"
+                  rx="10"
+                />
+
+                <circle class="check" cx="398" cy="54" r="9" />
+                <path
+                  d="M 393.5 54 L 396.8 57.2 L 403 50.8"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <text
+                  x="327"
+                  y="62"
+                  text-anchor="middle"
+                  class="t-strong"
+                  font-size="11"
+                >
+                  12-Word Master Seed
+                </text>
+
+                <g class="bar-restored">
+                  <rect x="275" y="74" width="38" height="6" rx="3" />
+                  <rect x="319" y="74" width="38" height="6" rx="3" />
+                  <rect x="363" y="74" width="38" height="6" rx="3" />
+                  <rect x="275" y="86" width="38" height="6" rx="3" />
+                  <rect x="319" y="86" width="38" height="6" rx="3" />
+                  <rect x="363" y="86" width="38" height="6" rx="3" />
+                </g>
+
+                <text
+                  x="338"
+                  y="114"
+                  text-anchor="middle"
+                  class="t-muted"
+                  font-size="8.5"
+                  font-weight="500"
+                >
+                  Crypto Wallet &middot; Proton Recovery
+                </text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span class="url">sunderseed.pages.dev</span>
+        <span>No accounts &middot; No telemetry &middot; Air-gap ready</span>
+      </footer>
+    </div>
+
+    <script>
+      // Optional dark variant: open with ?theme=dark
+      if (new URLSearchParams(location.search).get("theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </body>
+</html>
