@@ -381,7 +381,7 @@ function App() {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="overflow-y-auto overscroll-contain scroll-gutter">
+            <div className="overflow-y-auto overscroll-contain scroll-gutter pb-6 sm:pb-8">
               <HowItWorks />
             </div>
           </div>
