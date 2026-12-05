@@ -382,12 +382,7 @@ function App() {
               </button>
             </div>
             <div className="overflow-y-auto overscroll-contain scroll-gutter">
-              {/* Vertical padding screens the floating scrollbar from the first
-                  and last rows without touching the left and right gutter that
-                  scroll-gutter keeps balanced. */}
-              <div className="py-4 sm:py-6">
-                <HowItWorks />
-              </div>
+              <HowItWorks />
             </div>
           </div>
         </div>
