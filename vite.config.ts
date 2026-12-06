@@ -53,7 +53,9 @@ export default defineConfig({
     viteSingleFile({ removeViteModuleLoader: true }),
   ],
   build: {
-    assetsInlineLimit: 100000,
+    // Everything must live inside the single HTML file: the inlined fonts are
+    // larger than Vite's 4 KB default, so keep a limit above any asset we ship.
+    assetsInlineLimit: 500_000,
   },
 })
 
